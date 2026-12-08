@@ -1,0 +1,15 @@
+{
+  "name": "Registro voli LO04 Massalengo",
+  "short_name": "Registro voli",
+  "start_url": "./#pilota",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfbf2",
+  "theme_color": "#bfe3ee",
+  "lang": "it",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

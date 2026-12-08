@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Registro voli LO04</title>
+<meta name="theme-color" content="#bfe3ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Registro voli">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sky:light-dark(#bfe3ee,#123544);--ink:light-dark(#13242e,#e8f1f4);--mut:light-dark(#4d6170,#9db3bf);--card:light-dark(#fff,#13262f);--line:light-dark(#d4dfe3,#24404c);--acc:#d6127e;--ok:light-dark(#11704a,#5fd39f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;padding:0 16px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--ink);color:var(--bg)}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--sky);padding:calc(16px + env(safe-area-inset-top)) max(5vw,16px) 0;position:relative;overflow:hidden}
+header svg.rw{position:absolute;right:-20px;top:-10px;width:280px;opacity:.5;pointer-events:none}
+.brand,.tabs,#net{max-width:860px;margin:0 auto;position:relative}
+.brand h1{font-size:clamp(26px,5vw,36px);font-weight:800}
+.brand p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:4px;margin-top:16px}
+.tabs button{border:0;border-radius:10px 10px 0 0;background:transparent;padding:0 22px}
+.tabs button[aria-selected=true]{background:var(--bg)}
+#net{font-size:13px;color:var(--acc);font-weight:600;padding:0 0 6px}
+main{max-width:860px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+.strip{background:var(--card);border:1.5px solid var(--line);border-left:8px solid var(--acc);border-radius:14px;padding:20px;box-shadow:0 6px 20px -14px #13242e}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.time{display:flex;gap:8px}.time input{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px}
+.time button{flex:none;white-space:nowrap;padding:0 12px}
+.dur{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:var(--mut);margin-top:6px}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.act .pri{flex:1;min-width:200px;font-size:18px}
+.msg{margin-top:12px;font-weight:600;min-height:24px}.msg.ok{color:var(--ok)}.msg.err{color:var(--acc)}
+h2{font-size:22px;margin:30px 0 12px}
+.open{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1.5px dashed var(--acc);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.open b{font-size:18px}.open span{color:var(--mut);font-size:14px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.row span{color:var(--mut);font-size:14px}
+.empty,.note{color:var(--mut);font-size:15px}.note{font-size:13px}
+.filt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(22px,5vw,32px);line-height:1.1}
+.kpi span{font-size:14px;color:var(--mut)}
+.tw{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+td .ed{min-height:36px;padding:0 10px;font-size:14px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:28px;letter-spacing:.15em;font-weight:700}
+dialog{border:0;border-radius:14px;padding:22px;max-width:420px;width:92vw;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.filt{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{gap:8px}.kpi div{padding:10px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-family:system-ui,sans-serif}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="rw" viewBox="0 0 300 160" aria-hidden="true"><g fill="none" stroke="#a8551b" stroke-width="1.2"><ellipse cx="220" cy="60" rx="120" ry="70"/><ellipse cx="220" cy="60" rx="90" ry="50"/><ellipse cx="220" cy="60" rx="60" ry="32"/></g><path d="M120 120 L300 10" stroke="#d6127e" stroke-width="3" stroke-dasharray="10 6"/><rect x="185" y="48" width="80" height="16" rx="3" transform="rotate(-31 225 56)" fill="#13242e"/></svg>
+  <div class="brand"><h1>Registro voli</h1><p>Aviosuperficie Massalengo · LO04</p></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tP" aria-selected="true">Pilota</button>
+    <button role="tab" id="tD" aria-selected="false">Direttore</button>
+  </div>
+  <div id="net" class="hide">Senza rete: i voli vengono salvati sul telefono e inviati appena torna la connessione.</div>
+</header>
+
+<!-- Codice del campo -->
+<main id="vCode" class="hide">
+  <form class="strip" id="cf" style="max-width:440px;margin:10px auto" autocomplete="off">
+    <h2 style="margin:0 0 6px">Benvenuto a LO04</h2>
+    <p class="note" style="margin:0 0 14px;font-size:15px">Inserisci il codice del campo che trovi in hangar o che ti ha dato il direttore. Serve solo la prima volta.</p>
+    <label for="cIn">Codice del campo</label>
+    <input id="cIn" class="code" autocapitalize="characters" maxlength="20" required>
+    <div class="act"><button class="pri" type="submit" id="cBtn">Continua</button></div>
+    <p class="msg err" id="cMsg" role="status"></p>
+  </form>
+</main>
+
+<!-- Pilota -->
+<main id="vP" class="hide">
+  <form class="strip" id="f" autocomplete="off">
+    <div class="grid">
+      <div><label for="fData">Data</label><input type="date" id="fData" required></div>
+      <div><label for="fPil">Pilota (comandante)</label><input id="fPil" required maxlength="80" placeholder="Cognome Nome"></div>
+      <div><label for="fMar">Marche</label><input id="fMar" required maxlength="12" placeholder="I-ABCD" autocapitalize="characters"></div>
+      <div><label for="fTipo">Tipo volo</label><select id="fTipo"><option>Locale</option><option>Navigazione</option><option>Scuola</option><option>Altro</option></select></div>
+      <div><label for="fDec">Decollo</label><div class="time"><input type="time" id="fDec" required><button type="button" data-now="fDec">Adesso</button></div></div>
+      <div><label for="fAtt">Atterraggio</label><div class="time"><input type="time" id="fAtt"><button type="button" data-now="fAtt">Adesso</button></div><div class="dur" id="fDur"></div></div>
+      <div><label for="fDest">Destinazione / zona</label><input id="fDest" maxlength="60" placeholder="Locale o codice campo"></div>
+      <div class="grid" style="gap:10px"><div><label for="fPob">A bordo</label><input type="number" id="fPob" min="1" max="4" value="1"></div><div><label for="fLdg">Atterraggi</label><input type="number" id="fLdg" min="0" max="50" value="1"></div></div>
+      <div class="full"><label for="fNote">Note</label><textarea id="fNote" rows="2" maxlength="500" placeholder="Facoltative"></textarea></div>
+    </div>
+    <div class="act"><button class="pri" type="submit" id="fSave">Registra volo</button><button type="button" id="fReset">Svuota</button></div>
+    <div class="msg" id="fMsg" role="status"></div>
+  </form>
+  <h2>In volo ora</h2>
+  <div id="openList"><p class="empty">Nessun aereo in volo.</p></div>
+  <h2>I miei voli recenti</h2>
+  <div id="mine"><p class="empty">Nessun volo registrato da questo telefono negli ultimi giorni.</p></div>
+  <p class="note" style="margin-top:24px">Lascia vuoto l'atterraggio per registrare solo il decollo, poi chiudi il volo da «In volo ora». Per tenere l'app a portata di mano: menu del browser → «Aggiungi a schermata Home».</p>
+</main>
+
+<!-- Direttore -->
+<main id="vD" class="hide">
+  <div id="dLogin" class="strip" style="max-width:440px;margin:10px auto">
+    <h2 style="margin:0 0 6px">Area direttore</h2>
+    <p class="note" style="margin:0 0 14px;font-size:15px">Accedi con l'account Google abilitato per vedere, correggere e stampare il registro.</p>
+    <div class="act"><button class="pri" id="dGo">Accedi con Google</button></div>
+    <p class="msg err" id="dLMsg" role="status"></p>
+  </div>
+  <div id="dCont" class="hide">
+    <div class="act" style="justify-content:space-between;align-items:center;margin:0 0 14px"><span class="note" id="dWho"></span><button id="dOut">Esci</button></div>
+    <div class="filt">
+      <div><label for="dDa">Dal</label><input type="date" id="dDa"></div>
+      <div><label for="dA">Al</label><input type="date" id="dA"></div>
+      <div><label for="dPil">Pilota</label><input id="dPil" placeholder="Tutti"></div>
+      <div><label for="dMar">Marche</label><input id="dMar" placeholder="Tutte"></div>
+    </div>
+    <div class="kpi"><div><b id="kV">0</b><span>voli</span></div><div><b id="kH">0:00</b><span>ore di volo</span></div><div><b id="kL">0</b><span>atterraggi</span></div></div>
+    <div class="act" style="margin:0 0 16px"><button class="pri" id="dPrint">Stampa registro</button><button id="dCsv">Scarica CSV</button></div>
+    <div class="tw"><table class="stack"><thead><tr><th>Data</th><th>Pilota</th><th>Marche</th><th class="n">Decollo</th><th class="n">Atterr.</th><th class="n">Durata</th><th>Tipo / dest.</th><th class="n">POB</th><th class="n">Ldg</th><th></th></tr></thead><tbody id="dBody"></tbody></table></div>
+    <p class="empty hide" id="dEmpty" style="margin-top:12px">Nessun volo nel periodo scelto.</p>
+    <p class="msg" id="dMsg" role="status"></p>
+
+    <h2>Codice del campo</h2>
+    <div class="strip">
+      <p style="margin:0 0 6px">Codice attuale per i piloti:</p>
+      <div class="code" id="cCur">—</div>
+      <p class="note">Cambialo se pensi che lo conosca chi non dovrebbe: i piloti dovranno inserire il nuovo codice, i voli già registrati restano.</p>
+      <div class="grid" style="margin-top:10px"><div><label for="cNew">Nuovo codice (4–20 lettere o cifre)</label><input id="cNew" class="mono" autocapitalize="characters" maxlength="20"></div><div style="align-self:end" class="act"><button id="cGen" type="button">Genera</button><button class="pri" id="cSet" type="button">Imposta</button></div></div>
+      <p class="msg" id="cSMsg" role="status"></p>
+    </div>
+  </div>
+</main>
+
+<dialog id="dlg"><h2 style="margin:0 0 10px;font-size:20px" id="dlgT"></h2><p id="dlgP" style="margin:0 0 16px"></p><div class="act" style="margin:0"><button class="pri" id="dlgOk">Conferma</button><button id="dlgNo">Annulla</button></div></dialog>
+
+<p id="st" class="note" style="text-align:center;padding:0 16px 30px">Avvio…</p>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

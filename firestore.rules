@@ -1,0 +1,70 @@
+rules_version = '2';
+// Registro voli LO04 Massalengo
+// - Direttori: account Google elencati in isAdmin() (accesso completo)
+// - Piloti: accesso anonimo + codice del campo (documento in /codici).
+//   Cambiando codice dall'area direttore, i vecchi accessi smettono di funzionare.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['hangar.albrizio@gmail.com'];
+    }
+
+    function codeExists(c) {
+      return c is string && c.size() >= 4 && c.size() <= 20
+        && exists(/databases/$(database)/documents/codici/$(c));
+    }
+
+    function isMember() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/piloti/$(request.auth.uid))
+        && codeExists(get(/databases/$(database)/documents/piloti/$(request.auth.uid)).data.codice);
+    }
+
+    function validFlight(d) {
+      return d.keys().hasAll(['data', 'pilota', 'marche', 'decollo', 'uid'])
+        && d.data is string && d.data.size() == 10
+        && d.pilota is string && d.pilota.size() > 0 && d.pilota.size() <= 80
+        && d.marche is string && d.marche.size() > 0 && d.marche.size() <= 12
+        && d.decollo is string && d.decollo.size() == 5
+        && (!('atterraggio' in d) || (d.atterraggio is string && d.atterraggio.size() <= 5))
+        && (!('note' in d) || (d.note is string && d.note.size() <= 500))
+        && (!('dest' in d) || (d.dest is string && d.dest.size() <= 60));
+    }
+
+    // Codici del campo: un pilota può solo verificarne uno che conosce (get), mai elencarli.
+    match /codici/{c} {
+      allow get: if request.auth != null;
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Configurazione (codice attuale): solo direttore.
+    match /config/{d} {
+      allow read, write: if isAdmin();
+    }
+
+    // Un documento per dispositivo pilota: lega l'accesso anonimo al codice del campo.
+    match /piloti/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['codice', 'quando'])
+        && codeExists(request.resource.data.codice);
+      allow delete: if isAdmin();
+    }
+
+    match /voli/{id} {
+      allow read: if isAdmin() || isMember();
+      allow create: if isAdmin()
+        || (isMember() && validFlight(request.resource.data)
+            && request.resource.data.uid == request.auth.uid);
+      allow update: if isAdmin()
+        || (isMember() && validFlight(request.resource.data)
+            && resource.data.uid == request.auth.uid
+            && request.resource.data.uid == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+  }
+}
